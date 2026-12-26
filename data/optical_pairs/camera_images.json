@@ -1,0 +1,141 @@
+{
+ "description": "Each file is composed of four camera images, one for each part of the sample. The lists group the files that contain the same camera image of a part. The analysis uses each camera image once.",
+ "parts": {
+  "separations 1-2 and 6-7": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "separations 3-5 and 8-10": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "separations 11-12 and 16-17": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "separations 13-15 and 18-20": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ]
+ },
+ "registration_shift_pixels": {
+  "1": [
+   0,
+   0
+  ],
+  "2": [
+   0,
+   0
+  ],
+  "3": [
+   0,
+   8
+  ],
+  "4": [
+   0,
+   -2
+  ],
+  "5": [
+   0,
+   2
+  ],
+  "6": [
+   0,
+   0
+  ],
+  "7": [
+   0,
+   5
+  ],
+  "8": [
+   0,
+   2
+  ],
+  "9": [
+   0,
+   2
+  ],
+  "10": [
+   0,
+   2
+  ]
+ }
+}
