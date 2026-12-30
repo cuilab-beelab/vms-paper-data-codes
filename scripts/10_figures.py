@@ -95,8 +95,8 @@ a.axhline(1, c='k', lw=.9, ls='--')
 a.text(4.95, 1.02, 'quantum limit', ha='right', va='bottom', fontsize=7)
 for k, col, w in (('binary_pms', '#4D4D4D', 1.3), ('image', BLUE, 1.6), ('j20', RED, 1.6), ('j10', ORANGE, 1.3), ('pixel', LIGHT, 1.3)):
     a.plot(F.separation, F[k], c=col, lw=w)
-for x, y, t, col in ((3.5, .72, 'Binary PMS', '#4D4D4D'), (.12, .7, 'Direct,\nfull image', BLUE), (1.95, .47, 'VMS, $J_{20}/J_{00}$', RED),
-                     (1.75, .155, 'VMS, $J_{10}/J_{00}$', '#A85A1F'), (2.2, .045, 'Central pixel', '#3D6C9C')):
+for x, y, t, col in ((3.5, .72, 'Binary PMS', '#4D4D4D'), (.12, .7, 'Direct,\nfull image', BLUE), (1.95, .41, 'VMS, $J_{20}/J_{00}$', RED),
+                     (2.1, .125, 'VMS, $J_{10}/J_{00}$', '#A85A1F'), (2.2, .03, 'Central pixel', '#3D6C9C')):
     a.text(x, y, t, color=col, fontsize=7)
 a.set(xlim=(0, 5), ylim=(0, 1.13), xlabel='Separation / σ', ylabel='Normalized Fisher info.')
 a = ax[1]

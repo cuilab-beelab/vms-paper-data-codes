@@ -145,9 +145,15 @@ for k in ('pixel_um', 'j10_um', 'j20_um', 'ml_um', 'crb_um'):
     print(f'{k}: scatter {scatter[k].min():.2f} to {scatter[k].max():.2f} um, rms average {np.sqrt((scatter[k]**2).mean()):.2f} um')
 
 # ---------------------------------------------------------------- Fisher information, Gaussian PSF with s = 1, center known
+# The pair lies along x, and the two-dimensional image is pair(x) gauss(y). The second axis carries no information on the
+# separation, so the full image has the information of pair(x). The readouts are weighted along y as well, with the mode
+# function for the coefficients and with one pixel for the central pixel, which reduces their share.
 z = np.arange(-14, 14.0005, .002)
 dz = z[1] - z[0]
 pair = lambda d: (np.exp(-(z - d / 2)**2 / 2) + np.exp(-(z + d / 2)**2 / 2)) / 2 / np.sqrt(2 * np.pi)
+gauss = pair(0)
+g0 = np.exp(-z * z / 2)
+h1, h2 = np.abs(2 * z) * g0 / np.sqrt(2), (4 * z * z - 2) * g0 / np.sqrt(8)
 
 
 def fi_image(d, e=1e-4):
@@ -156,19 +162,22 @@ def fi_image(d, e=1e-4):
 
 
 def fi_ratio(d, w1, w0, e=1e-3):
+    """Ratio of two coefficients with the weights w1(x) g0(y) and w0(x) g0(y)."""
     m = lambda d, w: (pair(d) * w).sum() * dz
     r = m(d, w1) / m(d, w0)
     dr = (m(d + e, w1) / m(d + e, w0) - m(d - e, w1) / m(d - e, w0)) / 2 / e
-    return dr * dr / ((pair(d) * (w1 - r * w0)**2).sum() * dz / m(d, w0)**2)
+    along_y = ((gauss * g0).sum() * dz)**2 / ((gauss * g0 * g0).sum() * dz)        # equal to sqrt(3)/2
+    return along_y * dr * dr / ((pair(d) * (w1 - r * w0)**2).sum() * dz / m(d, w0)**2)
 
 
 def fi_pixel(d, width=.1, e=1e-3):
-    f = lambda d: (pair(d) * (abs(z) < width / 2)).sum() * dz
+    """Central pixel with a side of width."""
+    inside = abs(z) < width / 2
+    f = lambda d: (pair(d) * inside).sum() * dz * (gauss * inside).sum() * dz
     return ((f(d + e) - f(d - e)) / 2 / e)**2 / (f(d) * (1 - f(d)))
 
 
-g0 = np.exp(-z * z / 2)
-h1, h2 = np.abs(2 * z) * g0 / np.sqrt(2), (4 * z * z - 2) * g0 / np.sqrt(8)
+
 dd = np.linspace(.05, 5, 100)
 S = dd**2 / 16
 F = pd.DataFrame(dict(separation=dd, binary_pms=S * np.exp(-S) / (1 - np.exp(-S)), image=[4 * fi_image(d) for d in dd],
@@ -177,7 +186,7 @@ save(F, 'fisher_information.csv', index=False)
 f3 = F[F.separation <= 3.001]
 for k in ('j20', 'j10', 'pixel'):
     r = f3[k] / f3.image
-    print(f'{k}: {100 * r.min():.0f} to {100 * r.max():.0f}% of the Fisher information of the image up to 3 sigma, bound larger by {1 / np.sqrt(r.max()):.1f} to {1 / np.sqrt(r.min()):.1f}')
+    print(f'{k}: {100 * r.min():.2g} to {100 * r.max():.2g}% of the Fisher information of the image up to 3 sigma, bound larger by {1 / np.sqrt(r.max()):.2g} to {1 / np.sqrt(r.min()):.2g}')
 
 # ---------------------------------------------------------------- run time of the two readouts on the same computer
 t_ratio, t_fit = [], []
